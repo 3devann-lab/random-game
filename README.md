@@ -1,6 +1,6 @@
 # random-game
 
-**Cafeteria & Backrooms: Lunch Rush 3D**: one big `index.html` with several levels, including **DOORS mode**: a 100-room hotel run with Rush, Ambush, Screech, Eyes, Halt, Alex chases, Mrs. C's Library and the Room 100 finale.
+**Cafeteria & Backrooms: Lunch Rush 3D**: one big `index.html` with several levels, including **DOORS mode**: a 100-room hotel run with Rush, Ambush, Screech, Eyes, Halt, Alex chases, Mrs. C's Library and the Room 100 finale in **Mrs. G's Cafeteria**.
 
 DOORS mode can be played **solo** or **with friends online**. Multiplayer uses **Google Firebase (Realtime Database)**. It's free, and everything still lives in `index.html`.
 
@@ -10,8 +10,13 @@ DOORS mode can be played **solo** or **with friends online**. Multiplayer uses *
 
 1. Open `index.html` in Chrome, Edge or Firefox. You can double-click it, or host it anywhere (see "Sharing with friends" below).
 2. Pick **🚪 5. DOORS** and press start.
-3. **Solo:** press **ENTER THE HOTEL**.
-   **Multiplayer:** press **👥 PLAY WITH FRIENDS**.
+3. After the loading screen you arrive in the **hotel lobby**, a real 3D room you can walk around in:
+   - **Check-in desk:** pick the seed and difficulty (rebuilds the hotel).
+   - **Knob-O-Matic:** the pre-run shop. **Corkboard:** modifiers.
+   - **Trophy case:** your achievements and best runs. **Chalkboard:** how to play.
+   - **Red phone booth:** 👥 play with friends (multiplayer).
+   - **Elevator:** back to the main menu.
+4. Open **Door 001** when you're ready. The run timer starts then.
 
 ### Controls
 
@@ -28,6 +33,26 @@ DOORS mode can be played **solo** or **with friends online**. Multiplayer uses *
 | **Q** | ping the thing you're looking at *(multiplayer)* |
 | **G** | wave *(multiplayer)* |
 | ← → / click | switch who you spectate when dead *(multiplayer)* |
+
+### 🎮 Controller
+
+Plug in an Xbox, PlayStation or other standard controller and press any button. It works in the menus, the lobby, DOORS and the other levels, and the prompts switch to controller buttons.
+
+| Button | DOORS | Other levels |
+| --- | --- | --- |
+| Left stick | move (tilt a little to sneak) | move |
+| Right stick | look | look |
+| A / ✕ | interact, stir, skip cutscenes | dodge / honk |
+| X / ▢ | use item | throw a tater tot |
+| Y / △ | next item | get in / out of the car |
+| LB / RB | previous / next item | |
+| RT | run (or click the left stick) | sprint |
+| LT or B / ◯ | crouch (B toggles) | honk (B) |
+| D-pad | ← → items, ↑ use item, ↓ crouch | |
+| Start | pause | pause |
+| Menus | D-pad / stick to move, A to press, B to go back, right stick to scroll, LB / RB to switch tabs | |
+
+Heartbeat minigame: LB / RB (or flick the left stick) for left / right. The controller rumbles when Alex lunges or something falls on you. Moving the mouse or pressing a key switches back to keyboard prompts.
 
 ---
 
@@ -117,7 +142,7 @@ const firebaseConfig = {
 Open **DOORS → 👥 PLAY WITH FRIENDS**, paste the whole `const firebaseConfig = {...}` block into the **Firebase setup** box, and press **💾 SAVE CONFIG**.
 
 ### 6. Play!
-1. Everyone opens the game (the same file or link) → **DOORS** → **👥 PLAY WITH FRIENDS** → **🌐 ONLINE**.
+1. Everyone opens the game (the same file or link) → **DOORS** → walk to the **red phone booth** in the lobby (👥 PLAY WITH FRIENDS) → **🌐 ONLINE**.
 2. One person presses **✨ CREATE LOBBY** and shares the 5-letter **code**.
 3. Everyone else types the code and presses **JOIN**.
 4. Pick a name, a shirt colour, a hat and a skin tone (or press **🟨 CLASSIC NOOB LOOK**). Everyone is a blocky noob-style character, and your character stands in the hotel lobby with everyone else.
@@ -138,7 +163,8 @@ On the multiplayer screen, **🧪 LOCAL TEST** connects tabs **in the same brows
 - **Same hotel for everyone:** the host makes a seed, and every room, drawer, key and padlock code is generated the same way on each computer.
 - **Synced:** doors, unlocking, drawers, gold, keys, chests, hint books, the desk note, fuses, the breaker, Dupe doors, Rush/Ambush, Eyes, chandeliers, and who is hiding where. Only one person fits in each wardrobe, bed or locker.
 - **Alex (Seek) chases:** when anyone triggers the chase, **everyone is teleported** into the hallway and the cutscene plays for all. Alex chases whoever is furthest behind. The door only slams once the whole team is through.
-- **Mrs. C (Library, Room 50 and Room 100):** when anyone walks in, **everyone is pulled in** and the cutscene plays for all. She hears **every** player, so if your friend is loud, she goes for them. The padlock, clues, fuses and breaker are shared.
+- **Mrs. C (Library, Room 50):** when anyone walks in, **everyone is pulled in** and the cutscene plays for all. She hears **every** player, so if your friend is loud, she goes for them. The padlock and clues are shared.
+- **Mrs. G (Cafeteria, Room 100):** everyone is pulled into the cafeteria together. Ingredients, cooking, the key and Door 101 are shared, so split up: one person cooks while another keeps her busy.
 - **Personal scares:** Screech, Halt, Giggle, Snares and the Janitor only target the player they find.
 - **Dying:** you spectate your teammates (← → to switch). You **respawn next to them** once the team reaches 2 rooms past where you died (not during a chase or a locked library).
 - **End of run:** when everyone has escaped or died, you all see the team results. The host can press **🔁 BACK TO LOBBY** for another round.
@@ -168,6 +194,42 @@ Changing between LOW/MEDIUM and HIGH takes effect the next time you open the gam
   - Everything goes through a mixer (compressor + limiter) and a reverb, so sounds feel like they're in a real place.
   - Every DOORS sound was redone: wooden footsteps, creaky doors with a latch click, slams, drawers, lock rattles, key clicks, bell-like coins, a deep heartbeat, whispers that move between your ears, Screech's "psst", layered jumpscare screams, a growling roar, Rush's rumbling wall of noise, and electrical buzzing.
   - DOORS also has a quiet "hotel room tone" in the background.
+
+## 🆕 Newest update
+
+### 🍝 Room 100: Mrs. G's Cafeteria
+The old electrical room finale is gone. Room 100 is now the school cafeteria, run by **Mrs. G**, the lunch teacher.
+- She's **friendly at first**. She wants you to make lunch with her, but she follows you around and you must **not let her catch you**.
+- Make **4 messy concoctions** (a Sloppy Joe Volcano, a Swamp Smoothie, a Spaghetti Pudding Pie and a Tater Tot Tower). Search fridges, shelves and lunch boxes for the ingredients, bring them to the right station and cook them in a timing minigame.
+- Every finished concoction makes her **hungrier and faster**. Her mood goes from 😊 to 😈.
+- After all 4, a riddle tells you which concoction the **key** fell into. Dig it out, unlock **Door 101** and escape while she rages.
+- Break her line of sight behind tables, crouch to sneak, throw meatballs to distract her, and hide in the walk-in freezer (only for a few seconds, or you freeze).
+
+### 🏃 Harder Alex chases
+- Alex is faster, keeps up better when you get far ahead, and chases are longer.
+- **He lunges.** The warning bar flashes "HE IS LUNGING!", so dodge sideways. Dodge 3 in one run for the **Matador** achievement.
+- **The ceiling falls:** red rings on the floor show where blocks are about to drop.
+- New room layouts: **zig-zag walls**, **fake-door rooms** (only the open doorway is real; the closed doors bite) and **dark rooms**. Goo hands reach out of the walls in more rooms.
+
+### 📚 Harder Library
+- Mrs. C hears better and gets angrier with every hint book you read.
+- **Screamer books** look like hint books but shriek and give away your position.
+- **Creaky floorboards** (the lighter planks) make noise unless you crouch.
+- She knocks books off shelves on her own, listens longer, and if you dive into a wardrobe right next to her, she walks straight to it. The heartbeat minigame has more, faster beats.
+- A wrong padlock code is loud.
+
+### 🏨 Loading screen and 3D lobby
+- A real **loading screen** with a progress bar, tips and your seed.
+- DOORS starts in a **walkable hotel lobby** instead of a menu (see "Playing" above). Bob the Bellhop is at the desk.
+
+### 🎮 Controller support
+See the controller table under "Controls".
+
+### 🖼️ More realistic look (the blocky characters stay)
+- **Corner shading:** the edges where walls meet the floor and ceiling are darker, like real rooms.
+- **Wear and tear:** water stains, cracks, floor scuffs and cobwebs, different in every room (more of them deeper in the hotel).
+- **Glossy floors:** on HIGH, the wooden floors reflect the ceiling lamps.
+- Fixed black blocky glitches that could appear on some carpets with HIGH graphics.
 
 ## 🆕 Other new DOORS stuff
 
