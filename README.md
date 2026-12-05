@@ -18,6 +18,11 @@ DOORS mode can be played **solo** or **with friends online**. Multiplayer uses *
    - **Elevator:** back to the main menu.
 4. Open **Door 001** when you're ready. The run timer starts then.
 
+### 🕰️ Legacy version
+Want the very first version of DOORS (the original upload from November 19, 2026)? Add **`/legacy`** to the end of the link, for example `https://<you>.github.io/random-game/legacy`. If you're playing from the file, open `legacy/index.html` instead.
+
+It's the original game as it was first pushed, with one tiny fix: a bug that stopped the timer, progress bar and music from loading. Your achievements, knobs and best room are shared between the legacy and the current version.
+
 ### Controls
 
 | Key | Action |
