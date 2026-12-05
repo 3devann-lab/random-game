@@ -14529,7 +14529,7 @@ try {
     root.id = 'adm-root';
     root.innerHTML = '<div class="win"><div class="top"><div class="logo">⌨ ADMIN</div><div class="badge" id="adm-mode"></div><div class="stat" id="adm-stat"></div><button class="x" id="adm-close">✕</button></div>' +
         '<div class="body"><div class="tabs" id="adm-tabs"></div><div class="pane" id="adm-pane"></div></div>' +
-        '<div class="foot">Tab opens / closes · everything here works instantly · spawned prefabs work in every mode</div></div>';
+        '<div class="foot">Tab (or Back / View on a controller) opens / closes · everything here works instantly · spawned prefabs work in every mode</div></div>';
     document.body.appendChild(root);
     const toastEl = document.createElement('div'); toastEl.id = 'adm-toast'; document.body.appendChild(toastEl);
     let toastT = null;
@@ -14618,7 +14618,7 @@ try {
                     tog('Disco lights', () => T.disco, (v) => { T.disco = v; if (!v) S_().tint = 0; }),
                     sld('Time scale', 0.2, 2, 0.05, () => T.time, (v) => { T.time = v; S_().timeScale = v; }, (v) => v.toFixed(2) + '×')
                 ] },
-                { h: 'Room generation (room 100 is always the boss, door 101 the exit)', items: [{ t: 'html', html: '<div class="row"><select id="adm-kind"><option value="random">Random (default)</option><option value="normal">Normal rooms</option><option value="dark">Dark rooms</option><option value="hallway">Long hallways</option><option value="jeff">Jeff shops</option><option value="alex">Seek chases</option><option value="library">Libraries</option></select> rooms <input id="adm-from" type="number" min="1" max="99" value="1"> to <input id="adm-to" type="number" min="1" max="99" value="99"></div><div class="row" style="margin-top:8px"><select id="adm-ev"><option value="1">Normal monsters</option><option value="0">No random monsters</option><option value="3">Monsters ×3</option></select><label style="font-size:13px;font-weight:800"><input type="checkbox" id="adm-unlock"> Unlock all doors</label><button class="btn" id="adm-regen">⚙️ Regenerate</button></div>' }] }
+                { h: 'Room generation (room 100 is always the cafeteria, door 101 the exit)', items: [{ t: 'html', html: '<div class="row"><select id="adm-kind"><option value="random">Random (default)</option><option value="normal">Normal rooms</option><option value="dark">Dark rooms</option><option value="hallway">Long hallways</option><option value="jeff">Jeff shops</option><option value="alex">Seek chases</option><option value="library">Libraries</option></select> rooms <input id="adm-from" type="number" min="1" max="99" value="1"> to <input id="adm-to" type="number" min="1" max="99" value="99"></div><div class="row" style="margin-top:8px"><select id="adm-ev"><option value="1">Normal monsters</option><option value="0">No random monsters</option><option value="3">Monsters ×3</option></select><label style="font-size:13px;font-weight:800"><input type="checkbox" id="adm-unlock"> Unlock all doors</label><button class="btn" id="adm-regen">⚙️ Regenerate</button></div>' }] }
             ] });
         } else {
             tabs.push({ id: 'world', name: '🏫 Level', secs: [
@@ -14676,7 +14676,7 @@ try {
         $('adm-prev').onclick = () => go(Math.max(0, S.cur - 1));
         $('adm-next').onclick = () => go(Math.min(100, S.cur + 1));
         $('adm-room').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('adm-go').onclick(); });
-        [['🛎️', 'Lobby', 0], ['🚪', 'Room 3', 3], ['🛒', 'Jeff shop', 25], ['🧑‍🍳', 'Seek chase 1', A().CH1 - 1], ['🧑‍🍳', 'Seek chase 2', A().CH2 - 1], ['📚', 'Library', 50], ['🧑‍🍳', 'Seek chase 3', A().CH3 - 1], ['🛒', 'Jeff shop 2', 75], ['🧑‍🍳', 'Seek chase 4', A().CH4 - 1], ['👩‍🏫', 'ROOM 100 boss', 100]].forEach((q) => {
+        [['🛎️', 'Lobby', 0], ['🚪', 'Room 3', 3], ['🛒', 'Jeff shop', 25], ['🧑‍🍳', 'Seek chase 1', A().CH1 - 1], ['🧑‍🍳', 'Seek chase 2', A().CH2 - 1], ['📚', 'Library', 50], ['🧑‍🍳', 'Seek chase 3', A().CH3 - 1], ['🛒', 'Jeff shop 2', 75], ['🧑‍🍳', 'Seek chase 4', A().CH4 - 1], ['🍝', 'ROOM 100 cafeteria', 100]].forEach((q) => {
             const b = document.createElement('button'); b.className = 'btn';
             b.innerHTML = '<span class="ic">' + q[0] + '</span><span>' + q[1] + '<small>room ' + q[2] + '</small></span>';
             b.onclick = () => go(q[2]);
@@ -17064,8 +17064,8 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
         const GP = window.__gp = { mx: 0, my: 0, rx: 0, ry: 0, b: [], prev: [], own: {}, mown: {}, pad: null, navT: 0, navDir: '', focus: null, chkT: 0, crouch: false, sprintLock: false, flick: 0, sig: '' };
         window.__gpActive = false;
         const D = () => window.__doorsApi;
-        const KEYS = { KeyE: 'e', KeyF: 'f', KeyP: 'p', KeyH: 'h', KeyM: 'm', Escape: 'Escape', Space: ' ', Enter: 'Enter' };
-        const SEL = 'button, a[href], input:not([type=hidden]), select, textarea, #dr-brk .s, .mp-sw, #mp-code, [data-gp]';
+        const KEYS = { KeyE: 'e', KeyF: 'f', KeyP: 'p', KeyH: 'h', KeyM: 'm', Escape: 'Escape', Space: ' ', Enter: 'Enter', Tab: 'Tab' };
+        const SEL = 'button, a[href], input:not([type=hidden]), select, textarea, #dr-brk .s, .mp-sw, #mp-code, #adm-root .tog, [data-gp]';
         const FIRST = ['dr-resume', 'dr-retry', 'dr-hubseed', 'dr-padok', 'dr-brkok', 'start-btn', 'resume-btn', 'next-level-btn', 'restart-btn', 'dr-go'];
 
         const css = document.createElement('style');
@@ -17211,6 +17211,11 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
                 cur.dispatchEvent(new Event('input', { bubbles: true })); cur.dispatchEvent(new Event('change', { bubbles: true }));
                 return;
             }
+            if (cur.tagName === 'INPUT' && cur.type === 'number' && (dir === 'u' || dir === 'd')) {
+                try { if (dir === 'u') cur.stepUp(); else cur.stepDown(); } catch (e) { cur.value = String((+cur.value || 0) + (dir === 'u' ? 1 : -1)); }
+                cur.dispatchEvent(new Event('input', { bubbles: true })); cur.dispatchEvent(new Event('change', { bubbles: true }));
+                return;
+            }
             if (cur.tagName === 'INPUT' && cur.inputMode === 'numeric' && (dir === 'u' || dir === 'd')) {
                 const v = cur.value === '' ? (dir === 'u' ? -1 : 10) : +cur.value;
                 cur.value = String((v + (dir === 'u' ? 1 : -1) + 10) % 10);
@@ -17253,6 +17258,11 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
                 return;
             }
             if (el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio')) { el.click(); return; }
+            if (el.tagName === 'INPUT' && el.type === 'number') {
+                const go = el.id === 'adm-room' && document.getElementById('adm-go');
+                if (go) { go.click(); tick(); }
+                return;
+            }
             if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
                 if (el.id === 'dr-seed' || /seed/i.test(el.id)) { const r = document.getElementById('dr-rnd'); if (r && visible(r)) { r.click(); say('🎲 Random seed rolled'); return; } }
                 try { el.focus(); } catch (e) { /* ignore */ }
@@ -17273,6 +17283,7 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
             if (btn) { btn.click(); tick(); return; }
             key('Escape'); key('Escape', true);
         }
+        function adminOpen() { const r = document.getElementById('adm-root'); return !!r && r.style.display === 'flex'; }
         function scrollMenu(dy) {
             let el = GP.focus || document.elementFromPoint(innerWidth / 2, innerHeight / 2);
             for (; el && el !== document.body; el = el.parentElement) {
@@ -17347,9 +17358,11 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
             } else GP.navDir = '';
             if (down(0)) press();
             if (down(1)) back();
+            if (down(8) && adminOpen()) { key('Tab'); key('Tab', true); return; }
             if (down(9)) {
                 const d = D(), S = d && d.S;
-                if (S && S.active && S.paused) d.setPause(false);
+                if (adminOpen()) { key('Tab'); key('Tab', true); }
+                else if (S && S.active && S.paused) d.setPause(false);
                 else if (S && S.active && S.padOpen) back();
                 else { let mp = false; try { mp = typeof gameActive !== 'undefined' && gameActive && paused; } catch (e) { /* ignore */ } if (mp) { key('KeyP'); key('KeyP', true); } else press(); }
             }
@@ -17359,7 +17372,9 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
                 if (tabs.length > 1) {
                     const i = tabs.findIndex((x) => x.classList.contains('on'));
                     const n = tabs[(i + (down(5) ? 1 : tabs.length - 1)) % tabs.length];
-                    n.click(); setFocus(n); tick();
+                    n.click(); tick();
+                    const now = n.isConnected ? n : candidates().find((x) => x.classList.contains('on') && /tab/i.test(x.className) && x.dataset.tab === n.dataset.tab);
+                    if (now) setFocus(now);
                 }
             }
         }
@@ -17419,7 +17434,8 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
             if (down(2) || down(12)) { key('KeyF'); key('KeyF', true); }
             if (down(5) || down(15) || down(3)) cycle(S, 1);
             if (down(4) || down(14)) cycle(S, -1);
-            if (down(9) || down(8)) { key('KeyP'); key('KeyP', true); }
+            if (down(9)) { key('KeyP'); key('KeyP', true); }
+            if (down(8)) { key('Tab'); key('Tab', true); }
         }
         function mainFrame(dt, l, r) {
             const mk = mainKeys();
@@ -17443,7 +17459,7 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
             if (down(3)) { key('KeyE'); key('KeyE', true); }
             if (down(1)) { key('KeyH'); key('KeyH', true); }
             if (down(9)) { key('KeyP'); key('KeyP', true); }
-            if (down(8)) { key('KeyM'); key('KeyM', true); }
+            if (down(8)) { key('Tab'); key('Tab', true); }
         }
         requestAnimationFrame(frame);
         window.__gpDebug = { candidates: candidates, nav: nav, press: press, back: back, setFocus: setFocus, GP: GP };

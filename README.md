@@ -50,7 +50,9 @@ Plug in an Xbox, PlayStation or other standard controller and press any button. 
 | LT or B / ◯ | crouch (B toggles) | honk (B) |
 | D-pad | ← → items, ↑ use item, ↓ crouch | |
 | Start | pause | pause |
+| Back / View / Share | admin panel (solo only) | admin panel |
 | Menus | D-pad / stick to move, A to press, B to go back, right stick to scroll, LB / RB to switch tabs | |
+| Admin panel | same as menus; ↑ ↓ change numbers, A on the room number teleports, Back / Start / B closes it | |
 
 Heartbeat minigame: LB / RB (or flick the left stick) for left / right. The controller rumbles when Alex lunges or something falls on you. Moving the mouse or pressing a key switches back to keyboard prompts.
 
