@@ -7823,6 +7823,34 @@ try {
         sub('Jack: "HA!" …He is harmless. Mostly. Rude, though.', 3.4);
         achieve('jack', 'Jack-in-the-Wardrobe');
     }
+    function troll(k) {
+        const room = S.rooms[S.cur];
+        if (!S.active || !S.running || S.dead || S.won || !room) return;
+        const ps = window.__plusSpawn;
+        switch (k) {
+            case 'screech': startScreech(room); break;
+            case 'halt': startHalt(room); break;
+            case 'timothy': timothy(); break;
+            case 'jack': jack(); break;
+            case 'giggle': if (ps && ps.giggle) ps.giggle(room); break;
+            case 'snare': if (ps && ps.snare) ps.snare(room); break;
+            case 'flicker': S.flicker = Math.max(S.flicker, 3); sound.drBuzz(); break;
+            case 'fakerush':
+                S.flicker = Math.max(S.flicker, 3.4); sound.drHeart();
+                sound.drWhoosh(0.8, 0.2); setTimeout(() => { if (S.active) sound.drWhoosh(0.9, 0.45); }, 1100);
+                break;
+            case 'spin': S.P.yaw += Math.PI; S.shake = Math.max(S.shake, 0.35); sound.drWhoosh(0.4, 0.1); break;
+            case 'shake': S.shake = Math.max(S.shake, 1.3); sound.drRoar(); break;
+            case 'disco': {
+                const cols = [0xff3b3b, 0x3bff6a, 0x3b8bff, 0xffd23b, 0xff3bf2];
+                let n = 0;
+                const iv = setInterval(() => { if (!S.active || ++n > 45) { clearInterval(iv); S.tint = 0; return; } S.tint = cols[n % cols.length]; }, 180);
+                break;
+            }
+            case 'gold': S.gold += 25; updGold(); sound.drCoin(); sub('🎁 25 gold appeared in your pocket. Suspicious.', 2.6); break;
+            default: break;
+        }
+    }
 
     // ============================================================
     // ALEX CHASE (Seek replacement)
@@ -13458,11 +13486,11 @@ try {
         get CH1() { return CH1; }, CH2: CH2, get CH3() { return CH3; }, CH4: CH4, TOTAL: TOTAL_ROOMS, bossBreaker: bossBreaker, submitBreaker: submitBreaker, BRK: BRK, S: S, dk: dk, DEATHS: DEATHS, makeAlex: makeAlex, makeMrsC: makeMrsC, hurt: hurt, sub: sub, teleport: teleport, setGen: setGen, smash: smashAt,
         blocked: function (x, z, r) { return !walkable(x, z, r) || hitsCol(x, z, r); },
         setAdmin: function (on) {
-            S.admin = on; S.padOpen = on;
+            S.admin = on && !mpOn(); S.padOpen = on;
             if (on) { try { document.exitPointerLock(); } catch (e) { /* ignore */ } dk.w = dk.a = dk.s = dk.d = dk.shift = dk.ctrl = 0; }
             else lockPointer();
         },
-        startRush: startRush, startScreech: startScreech, startEyes: startEyes, startHalt: startHalt, timothy: timothy, jack: jack, animRig: animRig, win: function () { if (!S.won && !S.dead) win(); },
+        troll: troll, startRush: startRush, startScreech: startScreech, startEyes: startEyes, startHalt: startHalt, timothy: timothy, jack: jack, animRig: animRig, win: function () { if (!S.won && !S.dead) win(); },
         revealCode: function () { const L = S.library; if (!L) return false; L.found = L.code.slice(); L.got = 5; L.paper = true; updCode(); return true; },
         openAll: function () { S.unlockAll = true; for (const k in S.rooms) { const d = S.rooms[k].door; if (d) { d.locked = false; d.padlock = false; d.jammed = false; if (d.lockMesh) d.lockMesh.visible = false; d.open = true; } } if (S.library) S.library.unlocked = true; },
         skipChase: function () { const c = S.chase; if (!c) return false; const n = c.lastN + 1; teleport(n); return true; },
@@ -14508,6 +14536,7 @@ try {
     #adm-root .btn:hover{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.45);transform:translateY(-1px)}
     #adm-root .btn .ic{font-size:18px}
     #adm-root .btn small{display:block;font-weight:600;font-size:10px;opacity:.6}
+    #adm-root .btn.tgt.on{background:rgba(167,139,250,.28);color:#fff;box-shadow:inset 0 0 0 1px rgba(167,139,250,.6)}
     #adm-root .btn.danger:hover{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.5)}
     #adm-root .tog{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-weight:800;font-size:13px;cursor:pointer}
     #adm-root .sw{width:36px;height:20px;border-radius:999px;background:#3a3550;position:relative;transition:background .15s;flex:none}
@@ -14537,7 +14566,10 @@ try {
 
     // ---- state the panel owns ----
     const T = { noclip: false, fullbright: false, freeze: false, infBat: false, disco: false, giant: false, speed: 1, time: 1 };
-    let open = false, prevPaused = false, openedAt = 0, tab = 'spawn';
+    let open = false, prevPaused = false, openedAt = 0, tab = 'spawn', mpUnlock = null, trollTo = 'all';
+    const MPH_ = () => window.__mpHooks || {};
+    const mpRun = () => inDoors() && !!(MPH_().on && MPH_().on());
+    const mpAdminOk = () => { const H = MPH_(); return !!(mpUnlock && H.code && H.code() === mpUnlock && H.isHost && H.isHost()); };
     const S_ = () => A().S;
     const room_ = () => S_().rooms[S_().cur];
     function closeAnd(fn) { return () => { setPanel(false); setTimeout(fn, 0); }; }
@@ -14547,8 +14579,34 @@ try {
     const tog = (label, get, set) => ({ t: 'tog', label: label, get: get, set: set });
     const sld = (label, min, max, step, get, set, fmt) => ({ t: 'sl', label: label, min: min, max: max, step: step, get: get, set: set, fmt: fmt });
     function TABS() {
-        const m = curMode(), doors = m === 'doors';
+        const m = curMode(), doors = m === 'doors', mp = doors && mpRun();
         const tabs = [];
+        if (mp) {
+            const tr = (ic, label, sub, k) => btn(ic, label, sub, () => { const H = MPH_(); if (!H.troll) return; H.troll(trollTo, k); toast('😈 ' + label + ' → ' + (trollTo === 'all' ? 'everyone' : (((H.roster ? H.roster() : []).find((p) => p.id === trollTo) || {}).name || 'friend'))); });
+            tabs.push({ id: 'troll', name: '😈 Troll', secs: [
+                { h: 'Who gets trolled', items: [{ t: 'html', html: '<div class="row" id="adm-tgt"></div>' }] },
+                { h: 'Scares (only they see it)', items: [
+                    tr('👂', 'Screech', 'psst', 'screech'),
+                    tr('🧊', 'Halt', 'turn around', 'halt'),
+                    tr('🕷️', 'Timothy', 'a little bite', 'timothy'),
+                    tr('🃏', 'Jack', 'HA!', 'jack'),
+                    tr('😁', 'Giggle', 'on their ceiling', 'giggle'),
+                    tr('🦷', 'Snare', 'in their room', 'snare'),
+                    tr('💨', 'Fake Rush', 'flicker + whoosh, no monster', 'fakerush')
+                ] },
+                { h: 'Pranks', items: [
+                    tr('⚡', 'Flicker lights', '', 'flicker'),
+                    tr('🌀', 'Spin them around', '', 'spin'),
+                    tr('📳', 'Earthquake', 'shake + roar', 'shake'),
+                    tr('🪩', 'Disco lights', '8 seconds', 'disco'),
+                    tr('🎁', 'Give 25 gold', 'be nice for once', 'gold')
+                ] },
+                { h: 'Real monsters (hit the whole team, you too)', items: [
+                    btn('💨', 'Rush', 'everyone hide!', closeAnd(() => A().startRush('rush', room_()))),
+                    btn('🟢', 'Ambush', 'bounces back', closeAnd(() => A().startRush('ambush', room_())))
+                ] }
+            ] });
+        }
         tabs.push({ id: 'spawn', name: '🧬 Spawn', secs: [
             { h: 'Prefabs (work in every mode)', items: [
                 btn('👩‍🏫', 'Mrs. C', 'blind, hears you', closeAnd(() => spawn('mrsc'))),
@@ -14608,17 +14666,17 @@ try {
             tabs.push({ id: 'world', name: '🏨 World', secs: [
                 { h: 'Teleport', items: [{ t: 'html', html: '<div class="row"><button class="btn" id="adm-prev">◀</button><input id="adm-room" type="number" min="0" max="100"><button class="btn" id="adm-next">▶</button><button class="btn" id="adm-go">🚀 Teleport</button></div><div class="grid" id="adm-quick" style="margin-top:8px"></div>' }] },
                 { h: 'Doors & puzzles', items: [
-                    btn('🔓', 'Open every door', '', () => { A().openAll(); toast('All doors open'); }),
+                    mp ? null : btn('🔓', 'Open every door', '', () => { A().openAll(); toast('All doors open'); }),
                     btn('🔢', 'Reveal library code', '', () => { if (A().revealCode()) toast('Code: ' + S_().library.code.join('')); else toast('No library loaded yet'); }),
                     btn('🍽️', 'Cook all lunches (room 100)', '', () => { const L = S_().library; if (L && L.caf && A().cafCookAll) { A().cafCookAll(); toast('All 4 lunches cooked'); } else if (L && L.boss) { L.carry = L.need - L.fuses; toast('Fuses in hand: ' + L.carry); } else toast('Go to room 100 first'); }),
-                    btn('⏭️', 'Skip Seek chase', '', closeAnd(() => { if (!A().skipChase()) A().sub('No chase is running.', 2); }))
+                    mp ? null : btn('⏭️', 'Skip Seek chase', '', closeAnd(() => { if (!A().skipChase()) A().sub('No chase is running.', 2); }))
                 ] },
                 { h: 'Simulation', items: [
                     tog('Freeze monsters', () => T.freeze, (v) => { T.freeze = v; S_().freeze = v; }),
                     tog('Disco lights', () => T.disco, (v) => { T.disco = v; if (!v) S_().tint = 0; }),
-                    sld('Time scale', 0.2, 2, 0.05, () => T.time, (v) => { T.time = v; S_().timeScale = v; }, (v) => v.toFixed(2) + '×')
+                    mp ? null : sld('Time scale', 0.2, 2, 0.05, () => T.time, (v) => { T.time = v; S_().timeScale = v; }, (v) => v.toFixed(2) + '×')
                 ] },
-                { h: 'Room generation (room 100 is always the cafeteria, door 101 the exit)', items: [{ t: 'html', html: '<div class="row"><select id="adm-kind"><option value="random">Random (default)</option><option value="normal">Normal rooms</option><option value="dark">Dark rooms</option><option value="hallway">Long hallways</option><option value="jeff">Jeff shops</option><option value="alex">Seek chases</option><option value="library">Libraries</option></select> rooms <input id="adm-from" type="number" min="1" max="99" value="1"> to <input id="adm-to" type="number" min="1" max="99" value="99"></div><div class="row" style="margin-top:8px"><select id="adm-ev"><option value="1">Normal monsters</option><option value="0">No random monsters</option><option value="3">Monsters ×3</option></select><label style="font-size:13px;font-weight:800"><input type="checkbox" id="adm-unlock"> Unlock all doors</label><button class="btn" id="adm-regen">⚙️ Regenerate</button></div>' }] }
+                mp ? null : { h: 'Room generation (room 100 is always the cafeteria, door 101 the exit)', items: [{ t: 'html', html: '<div class="row"><select id="adm-kind"><option value="random">Random (default)</option><option value="normal">Normal rooms</option><option value="dark">Dark rooms</option><option value="hallway">Long hallways</option><option value="jeff">Jeff shops</option><option value="alex">Seek chases</option><option value="library">Libraries</option></select> rooms <input id="adm-from" type="number" min="1" max="99" value="1"> to <input id="adm-to" type="number" min="1" max="99" value="99"></div><div class="row" style="margin-top:8px"><select id="adm-ev"><option value="1">Normal monsters</option><option value="0">No random monsters</option><option value="3">Monsters ×3</option></select><label style="font-size:13px;font-weight:800"><input type="checkbox" id="adm-unlock"> Unlock all doors</label><button class="btn" id="adm-regen">⚙️ Regenerate</button></div>' }] }
             ] });
         } else {
             tabs.push({ id: 'world', name: '🏫 Level', secs: [
@@ -14666,6 +14724,24 @@ try {
             pane.appendChild(sec);
         });
         wireWorld();
+        wireTroll();
+    }
+    function wireTroll() {
+        const box = $('adm-tgt');
+        if (!box) return;
+        const H = MPH_(), list = H.roster ? H.roster() : [];
+        if (trollTo !== 'all' && !list.some((p) => p.id === trollTo)) trollTo = 'all';
+        const opts = [{ id: 'all', name: '👥 Everyone', color: '#a78bfa' }].concat(list);
+        box.innerHTML = '';
+        opts.forEach((p) => {
+            const b = document.createElement('button');
+            b.className = 'btn tgt' + (p.id === trollTo ? ' on' : '');
+            b.style.borderColor = p.color;
+            b.textContent = p.name;
+            b.onclick = () => { trollTo = p.id; box.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); };
+            box.appendChild(b);
+        });
+        if (!list.length) { const s = document.createElement('div'); s.className = 'hint'; s.textContent = 'Nobody else is in the run yet.'; box.appendChild(s); }
     }
     function wireWorld() {
         if (!$('adm-go')) return;
@@ -14682,7 +14758,7 @@ try {
             b.onclick = () => go(q[2]);
             $('adm-quick').appendChild(b);
         });
-        $('adm-regen').onclick = () => {
+        if ($('adm-regen')) $('adm-regen').onclick = () => {
             removeCar(); setPanel(false);
             A().setGen($('adm-kind').value, $('adm-from').value, $('adm-to').value, $('adm-ev').value, $('adm-unlock').checked);
         };
@@ -14694,7 +14770,8 @@ try {
         open = on;
         root.style.display = on ? 'flex' : 'none';
         if (on) {
-            $('adm-mode').textContent = mode === 'doors' ? 'DOORS' : 'MAIN GAME';
+            $('adm-mode').textContent = mode === 'doors' ? (mpRun() ? 'DOORS · MULTIPLAYER 😈' : 'DOORS') : 'MAIN GAME';
+            if (mpRun() && !setPanel.mpSeen) { setPanel.mpSeen = true; tab = 'troll'; }
             const S = mode === 'doors' ? S_() : null;
             $('adm-stat').textContent = S ? ('Room ' + S.cur + ' · ❤ ' + Math.round(S.P.hp) + ' · 🪙 ' + S.gold) : '';
             render();
@@ -14717,7 +14794,7 @@ try {
         if (e.code !== 'Tab') return;
         const m = curMode();
         if (m === 'none') return;
-        if (m === 'doors' && window.__mpHooks && window.__mpHooks.on && window.__mpHooks.on()) { e.preventDefault(); e.stopPropagation(); try { A().sub('🔧 The admin panel is turned off in multiplayer (no cheating on your friends 😉).', 2.5); } catch (er) { /* ignore */ } return; }
+        if (m === 'doors' && mpRun() && !mpAdminOk()) { e.preventDefault(); e.stopPropagation(); try { A().sub('🔧 The admin panel is turned off in multiplayer (no cheating on your friends 😉).', 2.5); } catch (er) { /* ignore */ } return; }
         if (!open) {
             if (m === 'doors') { const S = A().S; if (!S.running || S.dead || S.won || S.paused) return; }
             if (m === 'main' && paused) return;
@@ -14727,6 +14804,36 @@ try {
     }, true);
     root.addEventListener('keydown', (e) => { if (e.code !== 'Tab') e.stopPropagation(); });
     $('adm-close').onclick = () => setPanel(false);
+    const HOLD = { a: false, f: false, t0: 0, done: false, last: -1 };
+    const typing = (e) => { const t = e.target; return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); };
+    window.addEventListener('keydown', (e) => {
+        if (!e.isTrusted || typing(e)) return;
+        if (e.code === 'KeyA') HOLD.a = true; else if (e.code === 'KeyF') HOLD.f = true;
+    }, true);
+    window.addEventListener('keyup', (e) => {
+        if (e.code === 'KeyA') HOLD.a = false; else if (e.code === 'KeyF') HOLD.f = false;
+    }, true);
+    window.addEventListener('blur', () => { HOLD.a = HOLD.f = false; });
+    setInterval(() => {
+        const H = MPH_();
+        const inLobby = !!(H.code && H.code());
+        if (!HOLD.a || !HOLD.f || !inLobby) { HOLD.t0 = 0; HOLD.done = false; HOLD.last = -1; return; }
+        const t = performance.now();
+        if (!HOLD.t0) HOLD.t0 = t;
+        if (HOLD.done) return;
+        const left = 5 - (t - HOLD.t0) / 1000;
+        if (left > 0) {
+            const s = Math.ceil(left);
+            if (left < 4 && s !== HOLD.last) { HOLD.last = s; toast('🔧 ' + '▮'.repeat(5 - s) + '▯'.repeat(s) + '  ' + s + '…'); }
+            return;
+        }
+        HOLD.done = true;
+        if (!(H.isHost && H.isHost())) { toast('🔒 Only the lobby owner can unlock the admin panel.'); return; }
+        if (mpAdminOk()) { toast('😈 Admin panel is already unlocked. Press Tab.'); return; }
+        mpUnlock = H.code();
+        toast('😈 Admin panel unlocked for this lobby! Press Tab.');
+        try { if (typeof sound !== 'undefined' && sound.drAchv) sound.drAchv(); } catch (e) { /* ignore */ }
+    }, 100);
     // effects that run every frame while toggled
     setInterval(() => {
         if (!inDoors()) return;
@@ -16258,6 +16365,10 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
     // EVENTS
     // ================================================================
     H.on = () => M.inRun && !!M.code;
+    H.isHost = () => isHost();
+    H.code = () => M.code;
+    H.roster = () => sortedIds().filter((id) => id !== PID).map((id) => ({ id: id, name: nameOf(id), color: colorOf(id) }));
+    H.troll = (to, k) => H.emit('troll', { to: to, k: k });
     H.emit = function (type, data) {
         if (!M.net || !M.code || !M.inRun) return;
         const ev = Object.assign({}, data, { t: type, f: PID, rid: M.rid, ts: now() });
@@ -16270,6 +16381,10 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
         else if (type === 'lib') feed('📚 <b>You</b> entered ' + (d.n === 100 ? 'ROOM 100' : 'the Library') + ' — team pulled in!', prof.color);
         else if (type === 'die') feed('💀 <b>You</b> were taken by ' + killer(d.by), '#ef4444');
         else if (type === 'win') feed('🎉 <b>You ESCAPED!</b>', '#4ade80');
+        else if (type === 'troll') {
+            const nm = { screech: 'Screech', halt: 'Halt', timothy: 'Timothy', jack: 'Jack', giggle: 'Giggle', snare: 'a Snare', fakerush: 'a fake Rush', flicker: 'flickering lights', spin: 'a spin', shake: 'an earthquake', disco: 'disco lights', gold: '25 gold' }[d.k] || d.k;
+            feed('😈 Sent <b>' + esc(nm) + '</b> to ' + (d.to === 'all' ? 'everyone' : esc(nameOf(d.to))), prof.color);
+        }
     }
     function killer(by) { return ({ mrsc: 'Mrs. C', alex: 'Alex', rush: 'Rush', ambush: 'Ambush', screech: 'Screech', eyes: 'Eyes', halt: 'Halt', hide: 'Hide', timothy: 'Timothy', chandelier: 'a chandelier', fire: 'grease fire', giggle: 'Giggle', dupe: 'Dupe', snare: 'a Snare', janitor: 'the Janitor', chef: 'a chef' })[by] || (by || 'the hotel'); }
     function onEvent(key, ev) {
@@ -16313,6 +16428,7 @@ window.__doorsCfgLoaded = true;   // (leave this line alone: it tells the game t
                 case 'win': feed('🎉 <b>' + esc(who) + '</b> ESCAPED THE HOTEL!', '#4ade80'); break;
                 case 'emote': { const r = M.remote[ev.f]; if (r && r.av) r.av.emote(ev.e || 'wave'); if (ev.e === 'wave') feed('👋 <b>' + esc(who) + '</b> waves', col); break; }
                 case 'ping': addPing(ev.x, ev.y, ev.z, who, col, ev.l); break;
+                case 'troll': if (ev.f === hostId() && (ev.to === 'all' || ev.to === PID) && now() - (ev.ts || 0) < 10000 && api.troll) api.troll(ev.k); break;
                 default: break;
             }
         } catch (e) { console.error('MP apply', ev.t, e); }

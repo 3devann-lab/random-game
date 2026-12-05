@@ -171,6 +171,7 @@ On the multiplayer screen, **🧪 LOCAL TEST** connects tabs **in the same brows
 - **Dying:** you spectate your teammates (← → to switch). You **respawn next to them** once the team reaches 2 rooms past where you died (not during a chase or a locked library).
 - **End of run:** when everyone has escaped or died, you all see the team results. The host can press **🔁 BACK TO LOBBY** for another round.
 - **Fair play:** the admin panel (Tab) is turned off in multiplayer, and the hotel doesn't pause.
+- **🤫 Secret (lobby owner only):** hold **A + F** for 5 seconds to unlock the admin panel for that lobby, then press **Tab** (or Back / View on a controller). It opens on a **😈 Troll** tab: pick everyone or one friend and send them Screech, Halt, Timothy, Jack, Giggle, a Snare, a fake Rush, flickering lights, a spin, an earthquake, disco lights or 25 gold. Only they see it. You can also call a real Rush or Ambush on the whole team. The game keeps running while the panel is open, and tools that would break the shared hotel (regenerating rooms, opening every door, skipping chases, time scale) are hidden. If anyone else tries the trick, they're told only the lobby owner can do it.
 - Each player keeps their own gold, items, Knobs and pre-run shop purchases.
 
 ---
