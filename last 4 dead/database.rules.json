@@ -1,0 +1,52 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "lobbies": {
+      ".read": "auth != null",
+      ".indexOn": ["upd"],
+      "$code": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['name', 'upd']) && newData.child('name').isString() && newData.child('name').val().length <= 24"
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && !newData.exists() && !data.child('players').exists()",
+        "game": {
+          ".write": "auth != null"
+        },
+        "players": {
+          "$pid": {
+            ".write": "auth != null && (auth.uid === $pid || $pid.beginsWith('bot_'))",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length <= 16"
+            },
+            "s": {
+              ".validate": "newData.isString() && newData.val().length <= 200"
+            }
+          }
+        },
+        "world": {
+          ".write": "auth != null"
+        },
+        "hits": {
+          ".write": "auth != null"
+        },
+        "ev": {
+          ".write": "auth != null"
+        },
+        "inbox": {
+          ".write": "auth != null"
+        },
+        "chat": {
+          "$msg": {
+            ".write": "auth != null",
+            ".validate": "newData.hasChildren(['m']) && newData.child('m').isString() && newData.child('m').val().length <= 120"
+          }
+        }
+      }
+    }
+  }
+}
