@@ -254,22 +254,13 @@ export class Effects {
     return this.collision ? this.collision.groundAt(x, z, y, 0.05) : 0;
   }
 
+  // Blood removed: hits show a small grey dust puff instead, with no ground splats.
   bloodSpray(x, y, z, dx, dy, dz, amount = 1) {
-    const n = Math.round(10 * amount * this.q) + 3;
-    for (let i = 0; i < n; i++) {
-      const s = rand(2, 6);
-      this.normal.emit(x, y, z, dx * s + rand(-1.5, 1.5), dy * s + rand(-0.5, 2.5), dz * s + rand(-1.5, 1.5), rand(0.3, 0.8), rand(0.06, 0.18), Math.random() < 0.5 ? 0x7a0606 : 0x500303, 0.95, 9, 1.5, 0.1);
-    }
-    for (let i = 0; i < Math.ceil(3 * amount); i++) this.normal.emit(x, y, z, rand(-1, 1), rand(0, 1), rand(-1, 1), rand(0.25, 0.5), rand(0.25, 0.45), 0x6a0505, 0.55, 0, 3, 0.8);
-    if (Math.random() < 0.6 * amount) {
-      const gx = x + dx * rand(0.5, 2), gz = z + dz * rand(0.5, 2);
-      this.blood.place(gx, this.groundY(gx, gz, y) + 0.005, gz, 0, 1, 0, rand(0.6, 1.4) * Math.min(1.8, amount + 0.3));
-    }
+    for (let i = 0; i < Math.ceil(2 * amount); i++) this.normal.emit(x, y, z, rand(-0.6, 0.6), rand(0, 0.8), rand(-0.6, 0.6), rand(0.2, 0.4), rand(0.12, 0.25), 0x8a8a80, 0.3, 0, 2, 0.6);
   }
 
   gib(x, y, z) {
-    for (let i = 0; i < 14 * this.q + 4; i++) this.normal.emit(x, y, z, rand(-3, 3), rand(1, 5), rand(-3, 3), rand(0.6, 1.2), rand(0.08, 0.2), 0x5a0606, 1, 12, 0.5, 0);
-    this.bloodSpray(x, y, z, 0, 1, 0, 1.6);
+    for (let i = 0; i < 6 * this.q + 2; i++) this.normal.emit(x, y, z, rand(-1.5, 1.5), rand(0.2, 1.5), rand(-1.5, 1.5), rand(0.4, 0.8), rand(0.3, 0.6), 0x6a6258, 0.35, 0, 1.2, 0.8);
   }
 
   impact(x, y, z, nx, ny, nz, kind = 'hard') {
