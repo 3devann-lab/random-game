@@ -1,12 +1,11 @@
-// Paste your own config from the Firebase console here (see setup.md)
 export const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  databaseURL: 'https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.firebasestorage.app',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID',
+  apiKey: 'AIzaSyD0XBi7WkPfnOZAZIqfirBR2OWzmFxi5Vs',
+  authDomain: 'last-evac.firebaseapp.com',
+  databaseURL: 'https://last-evac-default-rtdb.firebaseio.com',
+  projectId: 'last-evac',
+  storageBucket: 'last-evac.firebasestorage.app',
+  messagingSenderId: '313133936769',
+  appId: '1:313133936769:web:6a72131f3f7e18f68a1d80',
 };
 
 export function firebaseReady() {
