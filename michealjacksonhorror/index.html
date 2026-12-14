@@ -150,7 +150,7 @@ body[data-subs=l] #sub{font-size:clamp(27px,3.5vw,42px)}
 <section id="title" class="screen">
 <div class="in">
 <h1>I WANT A BURGER.</h1>
-<p class="lede">The night shift at Starlite Burgers. Grill, fry, pour, mop, take out the trash, keep the regulars happy. And whatever you do, keep <b>Bicycle Taxi</b> happy. He wants a burger.</p>
+<p class="lede">The night shift at Starlite Burgers. Grill, fry, pour, mop, take out the trash, keep the regulars happy. And whatever you do, keep <b>Michael Jackson</b> happy. He wants a burger.</p>
 <div class="row"><button class="go" id="go" disabled>Clock in</button><span class="small" id="load">Warming up the grill…</span></div>
 <div class="row" id="set">
 <button class="chip" id="oSet">Settings</button>
@@ -249,7 +249,7 @@ body[data-subs=l] #sub{font-size:clamp(27px,3.5vw,42px)}
 <div class="row" id="pset"></div>
 </div></section>
 <section id="over" class="screen" hidden><div class="panel">
-<h2>Bicycle Taxi took you for a ride.</h2>
+<h2>Michael Jackson took you for a ride.</h2>
 <p class="line">"Hop in. Hehe."</p>
 <p id="oWhy"></p>
 <div class="row"><button class="go" id="retry">Try again</button><button class="chip" id="quit2">Quit to title</button></div>
@@ -781,7 +781,7 @@ function drawEotm(g, w, h, cursed) {
     g.fillStyle = '#efe9d6'; for (let i = -5; i <= 5; i++) g.fillRect(cx + i * 2.2 - .6, py + 53 + (1 - (i / 6) ** 2) * 3, 1.2, 3);
   }
   g.restore();
-  fit(g, cursed ? 'BICYCLE TAXI' : 'DALE  ·  MARCH', cx, h - 24, w - 24, 13, cursed ? 800 : 600, FB, cursed ? '#8a0a10' : '#2a2420');
+  fit(g, cursed ? 'MICHAEL JACKSON' : 'DALE  ·  MARCH', cx, h - 24, w - 24, 13, cursed ? 800 : 600, FB, cursed ? '#8a0a10' : '#2a2420');
   speck(g, w, h, 50, '#000', .04, .12);
 }
 
@@ -932,7 +932,7 @@ function buildTex() {
   T.bTomato = binTex('#a8201a', g => { for (let i = 0; i < 4; i++) { g.fillStyle = '#e04332'; g.beginPath(); g.arc(8 + (i % 2) * 16, 8 + (i >> 1) * 16, 6, 0, TAU); g.fill(); g.fillStyle = '#ffb08a'; g.fillRect(7 + (i % 2) * 16, 7 + (i >> 1) * 16, 2, 2); } });
   T.bOnion = binTex('#d8cfe0', g => { g.strokeStyle = '#8c5aa0'; g.lineWidth = 1.5; for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(rr(6, 26), rr(6, 26), rr(3, 6), 0, TAU); g.stroke(); } });
   T.bPickle = binTex('#3c5e1c', g => { for (let i = 0; i < 9; i++) { g.fillStyle = '#7fa040'; g.beginPath(); g.arc(5 + (i % 3) * 11, 5 + (i / 3 | 0) * 11, 4, 0, TAU); g.fill(); } });
-  T.pedSign = mkTex(128, 36, g => { g.fillStyle = '#a3141c'; g.fillRect(0, 0, 128, 36); g.strokeStyle = '#f2e6c8'; g.lineWidth = 2; g.strokeRect(3, 3, 122, 30); fit(g, 'BICYCLE TAXI', 72, 19, 92, 22, 800, FB, '#fff4dc'); g.strokeStyle = '#fff4dc'; g.lineWidth = 1.5; g.beginPath(); g.arc(12, 23, 5, 0, TAU); g.arc(26, 23, 5, 0, TAU); g.moveTo(12, 23); g.lineTo(18, 14); g.lineTo(26, 23); g.stroke(); });
+  T.pedSign = mkTex(128, 36, g => { g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, 128, 36); g.strokeStyle = '#f2e6c8'; g.lineWidth = 2; g.strokeRect(3, 3, 122, 30); fit(g, 'MICHAEL JACKSON', 72, 19, 92, 22, 800, FB, '#fff4dc'); g.fillStyle = '#111'; g.fillRect(8, 10, 22, 5); g.fillRect(6, 14, 26, 4); g.fillStyle = '#fff4dc'; g.fillRect(10, 18, 18, 8); g.fillStyle = '#c8102e'; g.fillRect(12, 20, 14, 2); });
   T.closed = mkTex(48, 28, g => { g.fillStyle = '#f4f1e6'; g.fillRect(0, 0, 48, 28); fit(g, 'CLOSED', 24, 15, 42, 15, 800, FB, '#a0141c'); });
   T.thanks = mkTex(64, 32, g => { g.fillStyle = '#3b2418'; g.fillRect(0, 0, 64, 32); fit(g, 'THANK YOU', 32, 17, 56, 14, 800, FB, '#f2e6c8'); });
   T.open = mkTex(96, 40, g => { g.shadowColor = '#ff2d6a'; g.shadowBlur = 8; fit(g, 'OPEN', 48, 21, 88, 32, 800, FB, '#ff86a6'); g.shadowBlur = 0; g.strokeStyle = 'rgba(255,120,160,.85)'; g.lineWidth = 2; g.strokeRect(3, 3, 90, 34); });
@@ -1204,47 +1204,50 @@ function paintHead(g, w, h, o) {
 function paintBT(g, w, h, mode) {
   const cx = w / 2;
   let gr = g.createLinearGradient(0, 0, w, 0);
-  gr.addColorStop(0, '#6f6a60'); gr.addColorStop(.3, '#aaa598'); gr.addColorStop(.5, '#d8d4c8'); gr.addColorStop(.7, '#aaa598'); gr.addColorStop(1, '#6f6a60');
+  gr.addColorStop(0, '#d8c8b8'); gr.addColorStop(.3, '#ece0d0'); gr.addColorStop(.5, '#f6ece0'); gr.addColorStop(.7, '#ece0d0'); gr.addColorStop(1, '#d8c8b8');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.55, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(40,30,25,.4)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  for (const s of [-1, 1]) { const rg = g.createRadialGradient(cx + s * 27, 78, 2, cx + s * 27, 78, 17); rg.addColorStop(0, 'rgba(55,45,35,.42)'); rg.addColorStop(1, 'rgba(55,45,35,0)'); g.fillStyle = rg; g.fillRect(cx + s * 27 - 17, 61, 34, 34); }
-  g.fillStyle = 'rgba(45,35,28,.32)'; g.fillRect(cx - 25, 43, 50, 4);
-  const big = mode === 's' ? 1.25 : 1.1;
+  gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,.18)'); gr.addColorStop(.35, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(60,30,20,.25)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#0a0806';
+  for (let i = 0; i < 50; i++) { const ax = cx + (i - 25) * 4 + ((i * 37) % 11) - 5, ay = 8 + (i % 6) * 3; g.beginPath(); g.ellipse(ax, ay, 5.5, 4.5, 0, 0, TAU); g.fill(); }
+  for (let i = 0; i < 30; i++) { const ax = cx - 60 + i * 4 + ((i * 51) % 7) - 3, ay = 24 + ((i * 17) % 9); g.beginPath(); g.ellipse(ax, ay, 4, 3.5, 0, 0, TAU); g.fill(); }
+  g.fillStyle = 'rgba(70,40,30,.45)'; g.beginPath(); g.ellipse(cx, 44, 44, 8, 0, 0, Math.PI); g.fill();
+  const big = mode === 's' ? 1.22 : 1.0;
   for (const s of [-1, 1]) {
-    const x = cx + s * 14, rg = g.createRadialGradient(x, 54, 1, x, 54, 13 * big);
-    rg.addColorStop(0, '#000'); rg.addColorStop(.62, '#0e0907'); rg.addColorStop(1, 'rgba(23,16,13,0)');
-    g.fillStyle = rg; g.beginPath(); g.ellipse(x, 54, 13 * big, 10.5 * big, 0, 0, TAU); g.fill();
+    const x = cx + s * 15;
+    g.fillStyle = 'rgba(80,45,30,.6)'; g.beginPath(); g.ellipse(x, 46, 11, 2.2, 0, 0, TAU); g.fill();
+    const rg = g.createRadialGradient(x, 54, 1, x, 54, 11 * big);
+    rg.addColorStop(0, '#060302'); rg.addColorStop(.55, '#120a07'); rg.addColorStop(1, 'rgba(23,16,13,0)');
+    g.fillStyle = rg; g.beginPath(); g.ellipse(x, 54, 11 * big, 9 * big, 0, 0, TAU); g.fill();
+    g.fillStyle = '#1a0a05'; g.beginPath(); g.ellipse(x, 55, 5 * big, 6.5 * big, 0, 0, TAU); g.fill();
     g.fillStyle = '#fffbea'; g.fillRect(x - s * 2 - 1, 53, 2, 2);
-    g.fillStyle = 'rgba(40,30,25,.4)'; g.beginPath(); g.ellipse(x, 66, 9, 2, 0, 0, Math.PI); g.fill();
+    g.fillStyle = 'rgba(55,30,20,.5)'; g.beginPath(); g.ellipse(x, 62, 7, 1.8, 0, 0, Math.PI); g.fill();
   }
-  g.fillStyle = 'rgba(65,50,40,.5)'; g.fillRect(cx - 1, 58, 2, 11); g.fillRect(cx - 5, 69, 3, 2); g.fillRect(cx + 2, 69, 3, 2);
+  g.fillStyle = '#c9b8a6'; g.beginPath(); g.moveTo(cx - 3, 60); g.quadraticCurveTo(cx, 76, cx + 3, 60); g.quadraticCurveTo(cx + 5, 72, cx, 78); g.quadraticCurveTo(cx - 5, 72, cx - 3, 60); g.fill();
+  g.fillStyle = 'rgba(70,40,30,.55)'; g.fillRect(cx - 1, 68, 2, 6);
+  g.fillStyle = 'rgba(255,245,230,.5)'; g.fillRect(cx - 1, 60, 1, 10);
   if (mode === 's') {
-    g.fillStyle = '#0d0303'; g.beginPath(); g.ellipse(cx, 98, 30, 28, 0, 0, TAU); g.fill();
-    g.fillStyle = '#4e0a0a'; g.beginPath(); g.ellipse(cx, 110, 15, 8, 0, 0, TAU); g.fill();
+    g.fillStyle = '#0d0303'; g.beginPath(); g.ellipse(cx, 100, 26, 24, 0, 0, TAU); g.fill();
+    g.fillStyle = '#6a0f12'; g.beginPath(); g.ellipse(cx, 110, 13, 7, 0, 0, TAU); g.fill();
     g.fillStyle = '#efe7cf';
-    for (let i = 0; i < 16; i++) for (const tp of [1, -1]) {
-      const a = (i + .5) / 16 * Math.PI, s = Math.cos(a), yy = 98 - tp * Math.sin(a) * 26;
-      g.beginPath(); g.moveTo(cx + s * 28 - 2.5, yy); g.lineTo(cx + s * 28 + 2.5, yy); g.lineTo(cx + s * 22, yy + tp * 9); g.fill();
+    for (let i = 0; i < 14; i++) for (const tp of [1, -1]) {
+      const a = (i + .5) / 14 * Math.PI, s = Math.cos(a), yy = 100 - tp * Math.sin(a) * 22;
+      g.beginPath(); g.moveTo(cx + s * 24 - 2.2, yy); g.lineTo(cx + s * 24 + 2.2, yy); g.lineTo(cx + s * 18, yy + tp * 8); g.fill();
     }
+    g.fillStyle = '#fff'; for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; g.fillRect(cx - 42 + Math.cos(a) * 46, 100 + Math.sin(a) * 42, 2, 2); }
     return;
   }
-  const open = mode === 't' ? 1 : 0, x0 = cx - 46, W = 92;
-  const yt = t => 72 + 6 * Math.sin(Math.PI * t) + open * 3 * Math.sin(Math.PI * t), yb = t => 72 + (25 + open * 13) * Math.sin(Math.PI * t);
-  g.fillStyle = 'rgba(40,20,15,.55)'; g.beginPath(); g.moveTo(x0 - 3, 72);
-  for (let k = 0; k <= 24; k++) g.lineTo(x0 + W * k / 24, yt(k / 24) - 2);
-  for (let k = 24; k >= 0; k--) g.lineTo(x0 + W * k / 24, yb(k / 24) + 2);
-  g.fill();
-  g.fillStyle = '#220808'; g.beginPath(); g.moveTo(x0, 73);
-  for (let k = 0; k <= 24; k++) g.lineTo(x0 + W * k / 24, yt(k / 24));
-  for (let k = 24; k >= 0; k--) g.lineTo(x0 + W * k / 24, yb(k / 24));
-  g.fill();
-  for (let k = 1; k < 24; k++) {
-    const t = k / 24, x = x0 + W * t, a = yt(t), b = yb(t), th = (b - a) * (open ? .3 : .44);
-    g.fillStyle = '#f3ecd8'; g.fillRect(x - 1.3, a, 2.6, th); g.fillRect(x - 1.3, b - th * .85, 2.6, th * .85);
-    g.fillStyle = 'rgba(120,100,80,.5)'; g.fillRect(x + 1, a, 1, th);
+  const open = mode === 't' ? 1 : 0;
+  g.fillStyle = '#8f1a1f'; g.beginPath(); g.ellipse(cx, 92, 18, 3.2 + open * 4, 0, 0, TAU); g.fill();
+  if (open) {
+    g.fillStyle = '#1a0608'; g.beginPath(); g.ellipse(cx, 94, 14, 5, 0, 0, TAU); g.fill();
+    g.fillStyle = '#f6ecd4'; for (let k = -5; k <= 5; k++) g.fillRect(cx + k * 2.4 - 1, 90, 2, 3);
+    g.fillStyle = '#c0101a'; g.beginPath(); g.ellipse(cx, 97, 7, 2, 0, 0, TAU); g.fill();
+  } else {
+    g.fillStyle = 'rgba(40,10,10,.6)'; g.fillRect(cx - 16, 92, 32, 1);
+    g.fillStyle = '#c42028'; g.fillRect(cx - 14, 93, 28, 1);
   }
-  g.strokeStyle = 'rgba(55,40,32,.6)'; g.lineWidth = 1.5;
-  g.beginPath(); g.moveTo(x0 - 1, 74); g.quadraticCurveTo(x0 - 6, 66, x0 - 3, 58); g.moveTo(x0 + W + 1, 74); g.quadraticCurveTo(x0 + W + 6, 66, x0 + W + 3, 58); g.stroke();
+  g.fillStyle = '#4a1510'; g.fillRect(cx - 18, 100, 36, 1);
+  g.fillStyle = '#9a6a44'; g.fillRect(cx - 14, 105, 3, 3); g.fillRect(cx + 11, 108, 4, 3);
 }
 function paintCat(g, w, h, mode) {
   const cx = w / 2;
@@ -1264,21 +1267,22 @@ function buildCharTex() {
   seed = 777;
   T.chW = mkTex(4, 4, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 4, 4); });
   T.poncho = mkTex(64, 64, g => {
-    g.fillStyle = '#e2b737'; g.fillRect(0, 0, 64, 64);
-    for (let x = 0; x < 64; x += 16) {
-      let gr = g.createLinearGradient(x, 0, x + 16, 0);
-      gr.addColorStop(0, 'rgba(110,70,0,.32)'); gr.addColorStop(.35, 'rgba(255,240,190,.22)'); gr.addColorStop(.6, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(110,70,0,.32)');
-      g.fillStyle = gr; g.fillRect(x, 0, 16, 64);
-    }
-    g.strokeStyle = 'rgba(255,250,220,.6)'; g.lineWidth = 1;
-    for (let i = 0; i < 26; i++) { const x = rr(0, 64), y = rr(0, 60); g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + rr(2, 5)); g.stroke(); }
-    const gr = g.createLinearGradient(0, 40, 0, 64); gr.addColorStop(0, 'rgba(60,40,10,0)'); gr.addColorStop(1, 'rgba(60,40,10,.45)'); g.fillStyle = gr; g.fillRect(0, 40, 64, 24);
+    g.fillStyle = '#a81520'; g.fillRect(0, 0, 64, 64);
+    let gr = g.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, 'rgba(255,220,180,.25)'); gr.addColorStop(.4, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(30,0,0,.5)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = '#f0d070'; g.fillRect(30, 0, 4, 64);
+    g.fillStyle = '#b89030'; g.fillRect(31, 0, 2, 64);
+    for (let y = 4; y < 60; y += 8) { g.fillStyle = '#f0d070'; g.fillRect(14, y, 36, 1.5); g.fillStyle = '#b89030'; g.fillRect(14, y + 1, 36, .5); }
+    for (let y = 2; y < 60; y += 4) for (let x = 2; x < 64; x += 4) { if ((x + y) % 8 === 0) continue; g.fillStyle = 'rgba(255,245,230,.35)'; g.fillRect(x, y, 1, 1); }
+    g.fillStyle = '#f0d070'; for (let y = 6; y < 56; y += 10) { g.fillRect(6, y, 6, 2); g.fillRect(52, y, 6, 2); }
+    g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(0, 0, 64, 1); g.fillRect(0, 63, 64, 1);
   });
   T.helmet = mkTex(64, 32, g => {
-    g.fillStyle = '#e8e8e1'; g.fillRect(0, 0, 64, 32);
-    g.fillStyle = '#2b2b2b'; for (const u of [.04, .13, .37, .46, .54, .63, .87, .96]) g.fillRect(u * 64 - 1.5, 5, 3, 14);
-    g.fillStyle = '#a9a9a0'; g.fillRect(0, 27, 64, 5);
-    g.fillStyle = 'rgba(0,0,0,.1)'; g.fillRect(0, 20, 64, 2);
+    g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, 64, 32);
+    g.fillStyle = '#1a1a1a'; g.fillRect(0, 2, 64, 20);
+    g.fillStyle = '#e8e2d0'; g.fillRect(0, 22, 64, 4);
+    g.fillStyle = '#c8102e'; g.fillRect(20, 23, 10, 2);
+    g.fillStyle = '#060606'; g.fillRect(0, 26, 64, 6);
+    g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(0, 6, 64, 1);
   });
   T.scrubs = mkTex(64, 64, g => {
     g.fillStyle = '#3fa59a'; g.fillRect(0, 0, 64, 64);
@@ -1365,13 +1369,13 @@ const hairCap = (sk, front, back, ex) => me => lathe(me, [[sk.hr * 1.05, 0], [sk
 function buildModels() {
   buildCharTex();
   { const sk = SK.bt, L = [];
-    const pants = '#1b1c21', skin = '#cdc8bc';
+    const pants = '#0d0d12', skin = '#e8ddcf', glove = '#f6f1e2';
     for (const A of ['L', 'R']) {
       part(L, 'th' + A, 'chCloth', pants, me => lathe(me, limbP(.07, .056, sk.th), { seg: 8 }));
       part(L, 'sh' + A, 'chCloth', pants, me => lathe(me, limbP(.053, .042, sk.sh), { seg: 8 }));
-      part(L, 'sh' + A, 'chRefl', '#e3ece9', me => lathe(me, [[.047, -sk.sh + .06], [.049, -sk.sh + .1]], { seg: 8 }));
-      part(L, 'ft' + A, 'chShoe', '#0f0f11', me => boxM(me, -.045, -.03, -.06, .045, .035, .21));
-      part(L, 'ft' + A, 'chShoe', '#e8e3d8', me => boxM(me, -.049, -.04, -.066, .049, -.026, .216));
+      part(L, 'sh' + A, 'chRefl', '#f8f4d8', me => lathe(me, [[.047, -sk.sh + .06], [.049, -sk.sh + .1]], { seg: 8 }));
+      part(L, 'ft' + A, 'chShoe', '#060606', me => boxM(me, -.045, -.03, -.06, .045, .035, .21));
+      part(L, 'ft' + A, 'chShoe', '#f0ead4', me => boxM(me, -.049, -.04, -.066, .049, -.026, .216));
     }
     part(L, 'hips', 'chCloth', pants, me => lathe(me, [[0, -.08], [.12, -.06], [.14, 0], [.13, .1]], { sz: .7, seg: 10, cap1: 1 }));
     part(L, 'chest', 'chPoncho', null, me => lathe(me, [[.3, -.62], [.29, -.45], [.262, -.2], [.245, 0], [.235, .14], [.21, .25], [.15, .32], [.085, .352], [.06, .362]],
@@ -1379,20 +1383,20 @@ function buildModels() {
     for (const A of ['L', 'R']) {
       part(L, 'ua' + A, 'chPoncho', null, me => lathe(me, [[0, .055], [.055, .045], [.075, 0], [.08, -sk.ua * .5], [.086, -sk.ua - .03]], { seg: 9 }));
       part(L, 'fa' + A, 'chPoncho', null, me => lathe(me, [[.072, .03], [.08, -sk.fa * .5], [.098, -sk.fa + .03], [.104, -sk.fa + .015]], { seg: 9 }));
-      part(L, 'fa' + A, 'chCloth', '#141416', me => lathe(me, limbP(.04, .03, sk.fa - .02), { seg: 6 }));
-      part(L, 'h' + A, 'chSkin', skin, me => boxM(me, -.033, -.1, -.013, .033, .01, .013));
+      part(L, 'fa' + A, 'chCloth', '#0a0a0c', me => lathe(me, limbP(.04, .03, sk.fa - .02), { seg: 6 }));
+      part(L, 'h' + A, 'chSkin', glove, me => boxM(me, -.033, -.1, -.013, .033, .01, .013));
       for (let k = 0; k < 4; k++) {
-        part(L, 'f' + A + k, 'chSkin', skin, me => lathe(me, limbP(.0085, .0075, BTF.p[k]), { seg: 5 }));
-        part(L, 'g' + A + k, 'chSkin', '#b9b3a6', me => lathe(me, limbP(.0075, .0055, BTF.d[k]), { seg: 5 }));
+        part(L, 'f' + A + k, 'chSkin', glove, me => lathe(me, limbP(.0085, .0075, BTF.p[k]), { seg: 5 }));
+        part(L, 'g' + A + k, 'chEm', '#ffffff', me => lathe(me, limbP(.0075, .0055, BTF.d[k]), { seg: 5 }));
       }
-      part(L, 't' + A, 'chSkin', skin, me => lathe(me, limbP(.009, .007, .07), { seg: 5 }));
+      part(L, 't' + A, 'chSkin', glove, me => lathe(me, limbP(.009, .007, .07), { seg: 5 }));
     }
     const hr = sk.hr, hh = sk.hh;
     part(L, 'neck', 'chSkin', skin, me => lathe(me, [[.034, -.03], [.032, sk.nk + .05]], { seg: 8 }));
     part(L, 'head', 'hBT', null, me => lathe(me, [[0, -hh], [hr * .38, -hh * .97], [hr * .64, -hh * .86], [hr * .8, -hh * .6], [hr * .93, -hh * .24], [hr, hh * .1], [hr * .97, hh * .45], [hr * .82, hh * .75], [hr * .5, hh * .95], [0, hh]], { seg: 18, oy: hh * .8, sx: .94, sz: 1.08 }));
     const hood = [[hr * 1.32, -hh * 1.5], [hr * 1.42, -hh * 1.0], [hr * 1.5, -hh * .4], [hr * 1.52, 0], [hr * 1.47, hh * .6], [hr * 1.22, hh * 1.0], [hr * .62, hh * 1.28], [0, hh * 1.33]];
     part(L, 'head', 'chPoncho', null, me => lathe(me, hood, { seg: 16, a0: .92, a1: TAU - .92, oy: hh * .8, sz: 1.1 }));
-    part(L, 'head', 'chCloth', '#271d06', me => lathe(me, hood.map(([r, y]) => [r * .93, y * .97]), { seg: 16, a0: .92, a1: TAU - .92, oy: hh * .8, sz: 1.1, flip: 1 }));
+    part(L, 'head', 'chCloth', '#0a0a0c', me => lathe(me, hood.map(([r, y]) => [r * .93, y * .97]), { seg: 16, a0: .92, a1: TAU - .92, oy: hh * .8, sz: 1.1, flip: 1 }));
     part(L, 'head', 'chHelmet', null, me => lathe(me, [[hr * 1.34, 0], [hr * 1.38, hh * .14], [hr * 1.3, hh * .4], [hr * 1.02, hh * .66], [hr * .5, hh * .84], [0, hh * .88]], { seg: 16, oy: hh * 1.42, sz: 1.18, cap0: 1 }));
     part(L, 'head', 'chShoe', '#262626', me => boxM(me, -.024, hh * 1.5, hr * 1.5, .024, hh * 1.5 + .04, hr * 1.5 + .045));
     part(L, 'head', 'chEm', '#fff3c4', me => boxM(me, -.015, hh * 1.5 + .007, hr * 1.5 + .045, .015, hh * 1.5 + .033, hr * 1.5 + .049));
@@ -1853,10 +1857,15 @@ function buildWorld() {
   for (const z of [11.1, 14.0]) { cy('plain', 3.6, .33, z, .33, .2, { ax: 'x', c: [.06, .06, .06], seg: 12 }); cy('plain', 5.4, .33, z, .33, .2, { ax: 'x', c: [.06, .06, .06], seg: 12 }); }
 
   const pg = { g: 'ped' };
-  bx('plain', -6.65, .3, 16.1, -5.6, .45, 17.1, { g: 'ped', c: [.55, .08, .08] });
+  bx('plain', -6.65, .3, 16.1, -5.6, .45, 17.1, { g: 'ped', c: [.66, .09, .12] });
   bx('vinyl', -6.55, .45, 16.15, -5.75, .62, 17.05, pg);
   bx('vinyl', -6.65, .45, 16.15, -6.5, 1.35, 17.05, pg);
-  bx('plain', -6.75, 1.85, 16.0, -5.55, 1.92, 17.2, { g: 'ped', c: [.6, .07, .07] });
+  bx('plain', -6.75, 1.85, 16.0, -5.55, 1.92, 17.2, { g: 'ped', c: [.7, .08, .11] });
+  bx('plain', -5.95, 1.92, 16.35, -5.55, 2.05, 16.85, { g: 'ped', c: [.04, .04, .04] });
+  bx('plain', -6.1, 2.05, 16.2, -5.4, 2.08, 17.0, { g: 'ped', c: [.02, .02, .02] });
+  bx('plain', -6.1, 2.07, 16.2, -5.4, 2.09, 17.0, { g: 'ped', c: [.78, .07, .14] });
+  bx('plain', -6.68, .58, 16.58, -6.56, .72, 16.68, { g: 'ped', c: [.98, .98, .92] });
+  bx('plain', -6.66, .55, 16.56, -6.54, .6, 16.7, { g: 'ped', c: [.95, .95, .88] });
   for (const x of [-6.72, -5.6]) for (const z of [16.03, 17.13]) bx('plain', x, .45, z, x + .03, 1.85, z + .03, { g: 'ped', c: [.2, .2, .22] });
   cy('plain', -6.1, .33, 15.98, .33, .05, { ax: 'z', g: 'ped', c: [.08, .08, .08], seg: 14 });
   cy('plain', -6.1, .33, 17.12, .33, .05, { ax: 'z', g: 'ped', c: [.08, .08, .08], seg: 14 });
@@ -2012,7 +2021,7 @@ const K = {};
 
 const HOURS = [
   { h: 2, m: 0, bt: { L: ['bun', 'patty', 'bun'], done: 'cooked' }, pat: 60, spd: .42, regs: [['pat', 28]],
-    say: ['Hello. I am Bicycle Taxi.', 'I want a burger. Hehe.'], q: 'I want a burger.' },
+    say: ['Hello. I am Michael Jackson.', 'I want a burger. Hehe.'], q: 'I want a burger.' },
   { h: 3, m: 0, bt: { L: ['bun', 'patty', 'cheese', 'cheese', 'bun'], done: 'cooked', fries: 'golden', drink: 'blue' }, pat: 95, spd: .55, call: 0, sing: 1, truck: 55, regs: [['gus', 38]],
     say: ['I want a burger. Hehe.', 'With some fries on the side.', 'Extra cheese. Extra, please.', 'And a blueberry soda on the side.', 'RING RING!'], q: 'Fries on the side. Extra cheese, extra please. Blueberry soda. RING RING!' },
   { h: 4, m: 0, bt: { L: ['bun', 'patty', 'cheese', 'lettuce', 'tomato', 'onion', 'pickle', 'sauce', 'bun'], done: 'cooked', drink: 'orange' }, pat: 85, spd: .65, call: 1, dark: 1, regs: [['dee', 25]],
@@ -2028,7 +2037,7 @@ const REGS = {
     talk: ['Twelve hour shift. You?', 'Do not let him see you yawn.', 'The man in the raincoat came to the ER once. Nobody remembers checking him in.'] },
   gus: { n: 'Gus', o: { L: ['bun', 'patty', 'patty', 'bun'], done: 'cooked', drink: 'root' }, sk: SK.gus, seat: { ax: 5.05, az: 3.58, x: 5.8, z: 3.58, ry: Math.PI, tt: [5.8, .76, 2.9] }, vp: .7,
     hi: 'Hey, kid. Still open, huh?', ord: 'Burger, two patties, no cheese. And a root beer.', ty: 'That hits the spot. Keep the change.', mad: 'Forget it. I got miles to make.',
-    talk: ['Rain is bad on 9 tonight.', 'Saw a bike with three wheels doing sixty on the highway. Swear to God.', 'I always eat with my back to the wall here.'] },
+    talk: ['Rain is bad on 9 tonight.', 'Saw a man moonwalking at sixty down the highway. Swear to God.', 'I always eat with my back to the wall here.'] },
   dee: { n: 'Dee', o: { fries: 'golden', drink: 'orange' }, sk: SK.dee, seat: { ax: 3.53, az: 4.95, x: 3.53, z: 6.15, ry: Math.PI / 2, tt: [4.35, .76, 6.4] }, vp: 1.2,
     hi: 'Uh. Hi.', ord: 'Fries. And an orange soda. Is that guy okay?', ty: 'Thanks. You should get out of here.', mad: 'This is taking forever. I am out.',
     talk: ['My cousin worked here for a week. He does not talk about it.', 'I came here on a dare. Worst dare.', 'He keeps looking at you, not me. Just saying.'] },
@@ -2037,12 +2046,12 @@ const REGS = {
     talk: ['I was here the night they opened. So was he.', 'Watch him when he sings. Everybody learns that one the hard way.', 'He used to ride people home. Free. Nobody took him up on it twice.'] }
 };
 const CALLS = [
-  ['Hey, it\'s Dale. The day manager.', 'So he came in. Bicycle Taxi. Yeah, that\'s what he calls himself.', 'Don\'t keep him waiting. He gets closer when he waits.', 'And if he sings, you watch him. The whole song. Trust me.', 'Truck comes tonight too. Grab the boxes. Okay. Bye.'],
+  ['Hey, it\'s Dale. The day manager.', 'So he came in. Michael Jackson. Yeah, that\'s what he calls himself.', 'Don\'t keep him waiting. He gets closer when he waits.', 'And if he sings, you watch him. The whole song. Trust me.', 'Truck comes tonight too. Grab the boxes. Okay. Bye.'],
   ['Dale again. The power\'s been acting up all week.', 'If the lights go out, the breaker is in the janitor\'s room, by the kitchen.', 'Keep your flashlight on him in the dark. He can\'t move in the light.'],
   ['You\'re still there? Good. Good.', 'Whatever he orders, make it exactly how he says.', 'The last guy put cheese on it when he said no cheese.', 'Just get to six. He leaves when the sun comes up.'],
   ['...', 'I want a burger.', 'Hehe.']
 ];
-const SONG = ['Bicycle Taxi, pedal in the rain', 'Ring ring the bell, here I come again', 'I want a burger, hot and wrapped up tight', 'Bicycle Taxi rides all through the night'];
+const SONG = ['Michael Jackson, dancing in the rain', 'Hee hee shamone, here I come again', 'I want a burger, hot and wrapped up tight', 'Michael Jackson moonwalks through the night'];
 
 const doneOf = c => c < 7 ? 'raw' : c < 14 ? 'cooked' : 'burnt';
 const fryOf = c => c < 6 ? 'limp' : c < 12 ? 'golden' : 'burnt';
@@ -2136,7 +2145,7 @@ function setSub(it) {
   const reg = REGS[it.who];
   el.className = it.who === 'dale' ? 'dale' : it.who === 'sing' ? 'sing' : reg || it.who === 'driver' ? 'reg' : 'bt';
   el.innerHTML = '<b></b><span></span>';
-  el.firstChild.textContent = it.who === 'bt' ? 'Bicycle Taxi' : it.who === 'sing' ? 'Bicycle Taxi is singing' : it.who === 'btp' ? 'Unknown caller' : it.who === 'dale' ? 'Dale, on the phone' : it.who === 'driver' ? 'Delivery driver' : reg ? reg.n : '';
+  el.firstChild.textContent = it.who === 'bt' ? 'Michael Jackson' : it.who === 'sing' ? 'Michael Jackson is singing' : it.who === 'btp' ? 'Unknown caller' : it.who === 'dale' ? 'Dale, on the phone' : it.who === 'driver' ? 'Delivery driver' : reg ? reg.n : '';
   el.lastChild.textContent = it.text;
 }
 let toastT = 0, hintT = 0;
@@ -2145,7 +2154,7 @@ function hint(html, d = 7) { const el = $('hint'); el.innerHTML = html; el.class
 function hintOnce(k, html, d) { if (G.hints[k]) return; G.hints[k] = 1; hint(html, d); }
 
 function newOrder(who, o, q) {
-  const ord = { id: ++G.oid, who, o, got: {}, name: who === 'bt' ? 'Bicycle Taxi' : REGS[who].n, q: q || '', el: null, sig: '' };
+  const ord = { id: ++G.oid, who, o, got: {}, name: who === 'bt' ? 'Michael Jackson' : REGS[who].n, q: q || '', el: null, sig: '' };
   G.orders.push(ord); au.printer();
   return ord;
 }
@@ -2284,7 +2293,7 @@ function btGive(it) {
   G.wrong++; G.anger++;
   addMess(BT.x + fr(-.3, .3), BT.z + fr(-.3, .3), it.k === 'drink' ? (it.f === 'blue' ? 'blue' : 'soda') : 'food');
   say('bt', wrongLine(it, BT.ord.o), { now: 1 }); au.sting(.6); G.jolt = .5; flickerShort();
-  review('Bicycle Taxi', 1, wrongLine(it, BT.ord.o));
+  review('Michael Jackson', 1, wrongLine(it, BT.ord.o));
   BT.state = 'stalk'; BT.stalkT = 8;
 }
 function btSatisfied() {
@@ -2292,8 +2301,8 @@ function btSatisfied() {
   if (BT.ord) removeOrder(BT.ord);
   BT.ord = null;
   say('bt', G.cur === 4 ? 'Thank you. Five stars. Hehe.' : pick(['Thank you. Five stars.', 'Yes. This is a burger. Hehe.', 'Mm. Five stars. RING RING.']), { now: 1 });
-  review('Bicycle Taxi', 5, pick(['I wanted a burger. I got a burger. Hehe.', 'The cheese was correct. Five stars.', 'Good burger. I will be back. I am always back.']));
-  if (G.cur < 4) after(1.4, () => toast(pick(['He left a single bicycle spoke on the counter.', 'He left a bottle cap on the counter. It is warm.', 'He left a tiny bell on the counter. It rings by itself.'])));
+  review('Michael Jackson', 5, pick(['I wanted a burger. I got a burger. Hehe.', 'The cheese was correct. Five stars.', 'Good burger. I will be back. I am always back.']));
+  if (G.cur < 4) after(1.4, () => toast(pick(['He left a single sequin on the counter.', 'He left a bottle cap on the counter. It is warm.', 'He left a tiny white glove on the counter. It is still warm.'])));
   if (G.cur === 4) G.winT = 3.4;
 }
 function btVanish() { BT.present = false; BT.holding = []; G.ped = false; au.bell(-4.4, 1.2, 16.4, 1); G.btDone = true; }
@@ -2309,7 +2318,7 @@ function songUpdate(dt, seen) {
   if (li !== s.line && li < 4) { s.line = li; say('sing', '♪ ' + SONG[li] + ' ♪', { now: 1, dur: s.dur / 4, pi: [.15, .45, .25, .55][li] }); }
   if (s.t >= s.dur) {
     BT.sing = null;
-    if (s.listen / s.dur >= .55 || s.clap >= 2) { say('bt', 'Thank you for listening. Hehe.', { now: 1 }); BT.pat = Math.min(BT.patMax, BT.pat + 15); review('Bicycle Taxi', 5, 'The new worker listened to my song.'); }
+    if (s.listen / s.dur >= .55 || s.clap >= 2) { say('bt', 'Thank you for listening. Hehe.', { now: 1 }); BT.pat = Math.min(BT.patMax, BT.pat + 15); review('Michael Jackson', 5, 'The new worker listened to my song.'); }
     else { say('bt', 'You did not listen to my song.', { now: 1 }); au.sting(.5); after(2.2, tantrum); }
   }
 }
@@ -2513,7 +2522,7 @@ function showWin() {
   $('wS').textContent = G.served; $('wR').textContent = G.regServed; $('wC').textContent = '$' + G.cash.toFixed(2); $('wM').textContent = G.mopped; $('wN').textContent = nf + '/5';
   const s = Math.floor(G.shiftT); $('wT').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   const st = Math.max(1, 5 - G.wrong);
-  $('stars').textContent = 'Bicycle Taxi rated your service ' + '★'.repeat(st) + '☆'.repeat(5 - st) + '.' + (G.cheated ? ' He noticed the cheats. Hehe.' : '');
+  $('stars').textContent = 'Michael Jackson rated your service ' + '★'.repeat(st) + '☆'.repeat(5 - st) + '.' + (G.cheated ? ' He noticed the cheats. Hehe.' : '');
   $('wLine').textContent = nf >= 5 ? '"You read all of Kevin\'s notes. Kevin says hello. Hehe."' : '"See you tonight. I will want a burger. Hehe."';
   if (document.pointerLockElement) document.exitPointerLock();
 }
@@ -2579,11 +2588,11 @@ function hudUpdate(dt) {
 const LORE = {
   jan: { t: 'Taped to the breaker box', b: ['The breaker sticks. Flip it hard.', 'And if he sings, you watch him. The whole song. He hates singing to nobody.', 'Kevin'] },
   counter: { t: 'Taped under the counter', b: ['Day 3. He ordered a burger with nothing on it. Just the bun. I gave it to him and he said thank you.', 'Then he said: tomorrow, everything.', 'K.'] },
-  dump: { t: 'Stuck to the dumpster', b: ['Found his old sign in here once. BICYCLE TAXI, FREE RIDES.', 'I threw it back in. The next night it was on his bike again.', 'K.'] },
+  dump: { t: 'Stuck to the dumpster', b: ['Found his old sign in here once. MICHAEL JACKSON, FREE SHOWS.', 'I threw it back in. The next night it was on his ride again.', 'K.'] },
   rest: { t: 'Taped to the restroom door', b: ['OUT OF ORDER.', 'Do not go in. He stood in there for an hour once. Just standing. Smiling at the mirror.', 'K.'] },
   car: { t: 'Under your windshield wiper', b: ['I WANT A BURGER.', 'The handwriting is very neat. The paper is warm.'] }
 };
-const DALE_NOTE = ['New guy,', 'Patties and frozen fries are in the fridge. Grill till brown, fry till golden. Sodas are at the machine by the menu boards.', 'Build every burger exactly like the ticket. Put food on the tray. Ring the bell for regulars.', 'Trash goes out back in the dumpster when it\'s full. Mop is in the janitor\'s room.', 'One customer calls himself Bicycle Taxi. Don\'t keep him waiting, and don\'t look away from him longer than you have to.', 'Shift ends at 6. Dale'];
+const DALE_NOTE = ['New guy,', 'Patties and frozen fries are in the fridge. Grill till brown, fry till golden. Sodas are at the machine by the menu boards.', 'Build every burger exactly like the ticket. Put food on the tray. Ring the bell for regulars.', 'Trash goes out back in the dumpster when it\'s full. Mop is in the janitor\'s room.', 'One customer calls himself Michael Jackson. Don\'t keep him waiting, and don\'t look away from him longer than you have to.', 'Shift ends at 6. Dale'];
 function showPaper(kind, lines, cta, from) {
   const p = $('paper');
   p.className = 'sticky' + (kind ? ' ' + kind : '');
@@ -2662,7 +2671,7 @@ function buildIT() {
   addIT(() => BT.present && BT.z < 7 ? [BT.x - .35, 0, BT.z - .35, BT.x + .35, 2.25, BT.z + .35] : null, () => {
     if (BT.sing) return 'Clap along';
     if (servable(P.hold) && BT.ord) return btNeeds(kindOf(P.hold)) ? `Give him the ${holdName(P.hold)}` : '!He did not order that';
-    return '!Bicycle Taxi';
+    return '!Michael Jackson';
   }, () => {
     if (BT.sing) { btClap(); return; }
     if (servable(P.hold) && BT.ord && btNeeds(kindOf(P.hold))) { const it = P.hold; P.hold = null; btGive(it); }
@@ -2704,8 +2713,8 @@ function buildIT() {
   addIT([7.85, 0, 4.35, 8, 2.2, 5.25], () => 'Read the note on the restroom door', () => readLore('rest'));
   addIT([-1.1, 1.22, -3.12, -.74, 1.66, -2.97], () => PH.ring ? 'Answer the phone' : '!Phone', () => { if (PH.ring) phoneAnswer(); });
   addIT([-2.38, 1.0, -.28, -2.22, 1.09, -.12], () => 'Read Dale\'s note', () => showPaper('', DALE_NOTE, (isTouch ? 'tap' : 'click') + ' to get back to work', 'game'));
-  addIT([3.6, .1, 7.6, 4.0, 1.1, 8.1], () => 'Read the newspaper', () => showPaper('news', ['THIRD NIGHT WORKER MISSING FROM ROUTE 9', 'Police are again asking for information about a night-shift worker at a Route 9 business who never made it home. A three-wheeled bicycle was seen in the lot that night.', '"He was a nice kid," said day manager Dale Pruitt. "He always made it to six. Until he didn\'t."'], (isTouch ? 'tap' : 'click') + ' to put it back', 'game'));
-  addIT(() => G.ped ? [-6.75, 0, 16.0, -4.6, 1.95, 17.2] : null, () => 'His pedicab', () => toast('The seat is still warm. The sign says BICYCLE TAXI.'));
+  addIT([3.6, .1, 7.6, 4.0, 1.1, 8.1], () => 'Read the newspaper', () => showPaper('news', ['THIRD NIGHT WORKER MISSING FROM ROUTE 9', 'Police are again asking for information about a night-shift worker at a Route 9 business who never made it home. A sequined fedora was seen in the lot that night.', '"He was a nice kid," said day manager Dale Pruitt. "He always made it to six. Until he didn\'t."'], (isTouch ? 'tap' : 'click') + ' to put it back', 'game'));
+  addIT(() => G.ped ? [-6.75, 0, 16.0, -4.6, 1.95, 17.2] : null, () => 'His ride', () => toast('The seat is still warm. The sign says MICHAEL JACKSON.'));
   addIT([3.7, 0, 10.4, 5.5, 1.4, 14.8], () => G.cur >= 2 && !G.notes.car ? 'There is a note on your windshield' : 'Your car', () => {
     if (G.cur >= 2 && !G.notes.car) readLore('car'); else toast('Your car. Not until six.');
   });
@@ -3005,14 +3014,14 @@ function smokeUpdate(dt) {
 const NEWS = [
   { h: -1, t: 'Storm to linger over Route 9 until dawn', s: 'Weather desk', b: ['Heavy rain and gusty wind will continue through about 6 a.m. Drivers should watch for flooding near the underpass.', 'Forecasters expect clear skies by sunrise.'] },
   { h: -1, t: 'Starlite Burgers marks 50 years of always open', s: 'Business', b: ['The roadside diner on Route 9 has not closed for a single night since it opened, the owners say.', '"We have one very loyal regular," said day manager Dale Pruitt. He would not say more.'] },
-  { h: -1, t: 'Lost cat: black, yellow eyes, answers to Pickle', s: 'Classifieds', b: ['Last seen near Route 9. Very friendly. Hates bicycles. Reward offered.'] },
+  { h: -1, t: 'Lost cat: black, yellow eyes, answers to Pickle', s: 'Classifieds', b: ['Last seen near Route 9. Very friendly. Hates sequins. Reward offered.'] },
   { h: -1, t: 'High school bake sale raises $412', s: 'Community', b: ['The lemon bars sold out first. The blueberry muffins did not sell at all, which organizers called "weird."'] },
   { h: 1, t: 'Blueberry soda recalled over "unusual aftertaste"', s: 'Consumer', b: ['Fizz Co. is recalling its blueberry flavor after customers described the taste as "like a penny" and "like being watched."', 'Restaurants may keep serving existing stock.'] },
-  { h: 1, t: 'Night clerk missing for third time this year', s: 'Police', b: ['Police are again asking for information about a night-shift worker at a Route 9 business who never made it home.', 'A three-wheeled bicycle was seen in the parking lot that night. Its rider was described only as "smiling."'] },
-  { h: 2, t: 'Drivers report smiling man on three-wheeled bike', s: 'Local', b: ['Several drivers say a tall man in a yellow raincoat rings a bell at passing cars on Route 9 after midnight.', '"He just wanted to know if we were hungry," one driver said. "Then he was behind us. Then he was ahead of us."'] },
+  { h: 1, t: 'Night clerk missing for third time this year', s: 'Police', b: ['Police are again asking for information about a night-shift worker at a Route 9 business who never made it home.', 'A black fedora and a single white glove were seen in the parking lot that night. The owner was described only as "smiling."'] },
+  { h: 2, t: 'Drivers report smiling man moonwalking at highway speed', s: 'Local', b: ['Several drivers say a tall man in a red sequined jacket snaps his fingers at passing cars on Route 9 after midnight.', '"He just wanted to know if we were hungry," one driver said. "Then he was behind us. Then he was ahead of us."'] },
   { h: 2, t: 'Power outages expected as storm peaks', s: 'Utilities', b: ['Crews are on standby. Businesses with older wiring should know where their breaker box is.'] },
   { h: 3, t: 'Delivery driver refuses Route 9 night stop', s: 'Local', b: ['"I drop the boxes. I don\'t go in," said a driver for Fresh Fare Foods. "Nobody goes in."'] },
-  { h: 4, t: 'OPINION: Just give him the burger', s: 'Opinion', b: ['Every town has its rules. Ours are simple. Keep your porch light on. Do not pick up hitchhikers on the old highway.', 'And if a man on a bicycle asks for a burger, make it exactly how he says.'] }
+  { h: 4, t: 'OPINION: Just give him the burger', s: 'Opinion', b: ['Every town has its rules. Ours are simple. Keep your porch light on. Do not pick up hitchhikers on the old highway.', 'And if a man in a fedora and one white glove asks for a burger, make it exactly how he says.'] }
 ];
 const THREADS = {
   mom: { n: 'Mom', i: 'M', c: '#ff7aa8', m: [] },
@@ -3028,7 +3037,7 @@ const MSG_PLAN = [
   [1, 70, 'sam', 'dude he said if the guy sings u HAVE to watch. like the whole song. dont ask me why'],
   [2, 15, 'mom', 'It is raining so hard here. Be careful driving home.'],
   [2, 60, 'dale', 'Lights acting up? Breaker sticks. Hit it hard.'],
-  [3, 20, 'sam', 'also my cousin said dont pick up the pedicab sign if u see it. idk'],
+  [3, 20, 'sam', 'also my cousin said dont pick up the fedora if u see it. idk'],
   [3, 50, 'unk', 'I want a burger.'],
   [4, 8, 'dale', 'Is the power out? Stay at the counter. Keep the light on him. Almost six.'],
   [4, 30, 'unk', 'Hehe.'],
@@ -3037,7 +3046,7 @@ const MSG_PLAN = [
 const PHN = { view: 'home', arg: null, unread: { msg: 0, news: 0 }, reviews: [], ride: 0, batt: 61, newsSeen: 0, sent: {} };
 const REV_BASE = [
   ['Trucker Mike', 4, 'Best burger on Route 9 at 3 AM. Only burger on Route 9 at 3 AM.'],
-  ['Jen K.', 2, 'Food was fine. Some guy in a yellow raincoat watched me eat the whole time.'],
+  ['Jen K.', 2, 'Food was fine. Some guy in a red sequined jacket watched me eat the whole time.'],
   ['Route9Foodie', 5, 'Fifty years and still open every night. Respect.'],
   ['anonymous', 1, 'DO NOT WORK NIGHTS HERE']
 ];
@@ -3093,8 +3102,8 @@ function phRender() {
     h = `<h2>Starlite Burgers</h2><div class="card"><b style="font-size:30px">${avg.toFixed(1)}</b> <span class="st" style="color:#ffcc00">${stars(Math.round(avg))}</span><br><small style="color:#9aa0a6">${all.length + 404} reviews &middot; Open 24 hours</small></div>` +
       all.map(r => `<div class="rev"><b>${esc(r.n)}${r.tonight ? ' &middot; tonight' : ''}</b><span class="st">${stars(r.s)}</span><div>${esc(r.t)}</div></div>`).join('');
   } else if (v === 'ride') {
-    const st = ['Request a free ride', 'Searching for drivers…', '1 driver found: Bicycle Taxi. 0 minutes away.', 'You cannot cancel this ride.'][PHN.ride];
-    h = `<h2>PedalPal</h2><div class="card"><b>Bicycle Taxi</b><br><span class="st" style="color:#ffcc00">★★★★★ 5.0</span> <small style="color:#9aa0a6">1 ride</small><p>Free rides. Route 9. All night. Ring ring.</p><button class="pbtn" data-ride="1">${st}</button></div>
+    const st = ['Request a free ride', 'Searching for drivers…', '1 driver found: Michael Jackson. 0 minutes away.', 'You cannot cancel this ride.'][PHN.ride];
+    h = `<h2>PedalPal</h2><div class="card"><b>Michael Jackson</b><br><span class="st" style="color:#ffcc00">★★★★★ 5.0</span> <small style="color:#9aa0a6">1 ride</small><p>Free rides. Route 9. All night. Hee hee.</p><button class="pbtn" data-ride="1">${st}</button></div>
       <div class="rev"><b>Kevin</b><span class="st">★★★★★</span><div>I never got out.</div></div><div class="rev"><b>Driver note</b><div>Will wait for you. Will always wait for you.</div></div>`;
   } else if (v === 'weather') {
     h = `<h2>Route 9</h2><div class="card"><div style="font:200 56px/1 system-ui">51°</div><div>Heavy rain &middot; Wind 18 mph</div></div>` +
@@ -3102,7 +3111,7 @@ function phRender() {
       '<p style="color:#9aa0a6">Radar shows a small, slow-moving storm cell centered on the Starlite Burgers parking lot.</p>';
   } else if (v === 'notes') {
     const tasks = [
-      ['Keep Bicycle Taxi happy', G.served > 0], ['Serve the regulars', G.regServed > 0], ['Take the trash out', G.bags > 0], ['Unpack the delivery', !WI.some(w => w.it.k === 'box') && G.cur >= 1],
+      ['Keep Michael Jackson happy', G.served > 0], ['Serve the regulars', G.regServed > 0], ['Take the trash out', G.bags > 0], ['Unpack the delivery', !WI.some(w => w.it.k === 'box') && G.cur >= 1],
       ['Mop up messes', G.mopped > 0 && MESS.length === 0], ['Watch him when he sings', !!G.hints.sing && G.anger === 0], ['Make it to 6 AM', false]
     ];
     h = '<h2>Notes</h2><div class="card"><b>Tonight</b>' + tasks.map(([t, d]) => `<div class="chk"><i>${d ? '✓' : '○'}</i><span>${t}</span></div>`).join('') + '</div>' +
@@ -3239,7 +3248,7 @@ const SETS = [
 ];
 const CHTS = [
   { k: 'god', t: 'He can\'t catch you', d: 'He just grins and walks back' },
-  { k: 'freeze', t: 'Freeze Bicycle Taxi', d: 'He never comes after you' },
+  { k: 'freeze', t: 'Freeze Michael Jackson', d: 'He never comes after you' },
   { k: 'patient', t: 'Endless patience', d: 'Nobody gets impatient, so he never sings' },
   { k: 'stock', t: 'Infinite stock' },
   { k: 'cook', t: 'Instant cooking', d: 'Perfect patties, fries and drinks' },
